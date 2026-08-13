@@ -1,0 +1,8 @@
+[11-Aug-2026 07:51:55 Europe/Berlin] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\xampp\htdocs\argentsphere\includes\email_notification_helper.php on line 247
+[11-Aug-2026 07:51:55 Europe/Berlin] [ArgentSphere][fatal][request:3f0749d206d57c9b] ErrorException: Maximum execution time of 120 seconds exceeded in C:\xampp\htdocs\argentsphere\includes\email_notification_helper.php:247
+#0 [internal function]: {closure}()
+#1 {main}
+[13-Aug-2026 06:00:59 Europe/Berlin] PHP Fatal error:  Maximum execution time of 120 seconds exceeded in C:\xampp\htdocs\argentsphere\includes\email_notification_helper.php on line 247
+[13-Aug-2026 06:00:59 Europe/Berlin] [ArgentSphere][fatal][request:718fb8c20a637c68] ErrorException: Maximum execution time of 120 seconds exceeded in C:\xampp\htdocs\argentsphere\includes\email_notification_helper.php:247
+#0 [internal function]: {closure}()
+#1 {main}

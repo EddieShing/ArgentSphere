@@ -1,0 +1,60 @@
+ARGENTSPHERE v37 — EXPANDED LEFT NAVIGATION
+===========================================
+
+This build expands and reorganizes the authenticated left navigation without
+adding dead links or placeholder pages. Every added entry routes to an existing,
+access-controlled ArgentSphere feature.
+
+TICKETING
+- Quick Ticket Actions
+  - New Delivery Ticket
+  - New Request Ticket
+  - New Service Ticket
+- Delivery Tickets
+- Request Tickets
+- Service Tickets
+- Ticket Views
+  - All Open Tickets
+  - Completed Tickets
+  - Search All Tickets
+  - Ticket Records Center
+
+OPERATIONS
+- Operations Command
+  - Action Center
+  - Branch Hub Operations
+- Work Planning
+  - My Work Queue
+  - Recurring Ticket Plans
+- Monitoring & Insights
+  - SLA & Performance
+  - Reports & Analytics
+  - Notification Center
+
+COLLABORATION
+- Communication Hub
+  - Direct & Group Chats
+  - Public Team Channel
+  - Announcements
+- Conversation Management
+  - Archived Conversations
+  - Restricted Conversations
+  - Blocked Conversations
+- Team Directory
+
+RECORDS & SUPPORT
+- Records Center
+  - All Closed Records
+  - Module archives and archive reviews when allowed
+- Support & Account
+  - Help & User Guide
+  - Branch Employee Names when applicable
+  - My Account Center
+  - Edit My Profile
+  - Change Password
+
+Other improvements
+- Active highlighting now recognizes chat channel/view filters and record states.
+- Navigation remains permission-aware; users only see features allowed by role.
+- Existing Administration groups remain separated and organized.
+- Asset and service-worker cache version updated to v37.

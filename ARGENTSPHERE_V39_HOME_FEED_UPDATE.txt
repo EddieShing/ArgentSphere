@@ -1,0 +1,47 @@
+ARGENTSPHERE V39 — HOME FEED UPDATE
+===================================
+
+WHAT'S NEW
+- New Home page and post-login landing feed.
+- Create text posts and optional JPG, PNG, or WEBP image posts.
+- Company-wide, branch-only, or department-only audience controls.
+- Like, comment, and share posts inside ArgentSphere.
+- User-owned deletion plus MIS pinning and moderation.
+- Feed likes, comments, and shares create in-app notifications.
+- Main Dashboard remains available as a separate Overview page.
+- Mobile-responsive three-column/one-column feed layout.
+
+V39.1 HOME LAYOUT REFINEMENT
+- Replaced browser-native audience selects with consistent ArgentSphere menus.
+- Fixed the comment send control so its loading state cannot stretch or break the row.
+- Refined card spacing, image framing, menus, actions, comments, and share controls.
+- Improved tablet, mobile, and extra-small screen wrapping and alignment.
+
+DATABASE SETUP
+The Home page safely creates its additive feed tables when the database user
+has CREATE permission. For manual deployment, import:
+
+  LOCAL_SETUP/argent_feed_migration.sql
+
+The full LOCAL_SETUP/base_database.sql already includes the same tables for
+new installations.
+
+IMAGE STORAGE
+Feed images are validated, stored outside the replaceable app folder, and
+served only through an authenticated audience check. Default location:
+
+  argentsphere_storage/feed
+
+Set ARGENTSPHERE_FEED_STORAGE to override this location.
+
+LIMITS
+- Post text: 5,000 characters
+- Share note: 2,000 characters
+- Comment: 1,500 characters
+- Image: 5 MB; JPG, PNG, or WEBP only
+
+SECURITY
+- All write actions use CSRF protection and prepared SQL statements.
+- Feed media requires login and audience access.
+- Limited global-view accounts remain read-only.
+- Feed activity is recorded in the ArgentSphere activity log.

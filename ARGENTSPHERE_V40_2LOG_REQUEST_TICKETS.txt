@@ -1,0 +1,70 @@
+ARGENTSPHERE v40 — 2LOG REQUEST TICKET ROUTING
+Build date: 2026-08-07 (Asia/Manila)
+
+PRIMARY UPDATE
+1. Request Tickets now use the approved 2LOG department/service catalog.
+2. The selected concern automatically determines the responsible department.
+3. Department-specific fields appear dynamically and are validated again on the server.
+4. Structured 2LOG details are stored with the Request Ticket and displayed on its detail page.
+5. Required supporting attachments are enforced for applicable concern types.
+6. MIS can create department accounts for every responsible 2LOG team.
+
+DELIVERY PROTECTION
+- The completed Delivery Ticket module was not changed.
+- DELIVERY and OCAMPOS - DELIVERY are intentionally excluded from Request Tickets.
+- Physical delivery requests must continue through New Delivery Ticket.
+
+RESPONSIBLE DEPARTMENT ROUTING
+- Attendance -> HR
+- CSR Concerns / CSR Sales -> CSR
+- Accounting -> Accounting
+- Admin -> Admin
+- Audit -> Audit
+- ADL areas / Ocampos ADL -> ADL
+- Billing concerns -> Billing & Collection
+- Branch Transfer / BTF -> BT (Branch Transfer)
+- Cash Management -> Treasury
+- HR -> HR
+- Marketing / VM / Ocampos Creative / Ocampos Marketing -> Marketing & Creatives
+- MIS -> MIS
+- Ocampos Stock / Stock Management -> Stock Control / Stock Management
+- Online -> Online
+- Payroll -> Payroll
+- PMMD -> PMMD
+- Production -> Production
+- Purchasing -> Purchasing
+- Corporate -> Corporate
+
+DATABASE UPGRADE
+Fresh installations include the 2LOG fields in LOCAL_SETUP/base_database.sql.
+
+For an existing database:
+1. Back up the database.
+2. Sign in using a full MIS administrator account.
+3. Open Administration -> Security & Diagnostics -> System Debugger.
+4. Click Run Safe Schema Repair.
+
+The repair adds only:
+- work_tickets.request_service
+- work_tickets.request_details_json
+- idx_work_request_service
+
+It does not modify or delete Delivery records, Request records, comments,
+attachments, users, or existing workflow history.
+
+DEPLOYMENT CHECKLIST
+1. Back up the live application and database.
+2. Replace the application files with this v40 package.
+3. Clear the browser cache or reload once.
+4. Run System Debugger and Safe Schema Repair.
+5. In Manage Users, create/verify accounts for every responsible department.
+6. Smoke-test at least one Request Ticket for CSR, Accounting, Audit, HR,
+   Marketing & Creatives, MIS, Stock Management, Production, and Purchasing.
+7. Confirm the responsible department receives the notification and can move
+   the Request Ticket through Acknowledged -> In Progress -> Completed.
+
+VALIDATION COMPLETED
+- All PHP files passed static PHP parsing.
+- The dynamic Request Ticket JavaScript passed syntax validation.
+- Catalog route and attachment rules were statically verified.
+- Delivery implementation files were byte-compared against the supplied build.

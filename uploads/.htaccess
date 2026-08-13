@@ -1,0 +1,18 @@
+# =====================================================================
+# FILE: uploads/.htaccess
+# PURPOSE: Blocks all direct web access to uploaded files. Files must
+#          be served through download_attachment.php, which checks
+#          that the logged-in user is allowed to see that ticket.
+#          This also prevents anyone from ever "executing" an
+#          uploaded file even if its extension were faked.
+# =====================================================================
+
+<IfModule mod_authz_core.c>
+    # Apache 2.4+
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    # Apache 2.2 fallback
+    Order deny,allow
+    Deny from all
+</IfModule>

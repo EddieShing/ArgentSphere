@@ -1,0 +1,66 @@
+ARGENTSPHERE v41 — COMPLETE 2LOG REQUEST DEPARTMENT FLOWS
+Build date: 2026-08-07 (Asia/Manila)
+
+SOURCE OF TRUTH
+The Request Ticket catalog was re-audited against the supplied
+"Master 2LOG Ticketing Flow" document. The document's nested department
+branches, subcategories, required details, and attachment rules are now
+implemented instead of only the top-level concern names.
+
+COMPLETED MASTER FLOWS
+- Audit: Request subtypes, conditional T.O. details, Section Adjustment,
+  Item Adjustment, CC IN/OUT, Audit Concerns, and required files.
+- MIS: complete concern list and the documented OASIS options.
+- Stock Management: complete concern list and naming.
+- HR: complete HR concern list and Employee Relations attachment rule.
+- Admin: complete concern list and Sales Invoice receipt quantity.
+- Accounting: complete concern list, supporting files, and Supplier Payment.
+- Purchasing: complete concern list plus supplies/forms multiselect and
+  item/quantity details.
+- Billing and Collection: complete concern list and full CVR branch.
+- Branch Transfer: BT form and item-availability concerns.
+- PMMD: complete documented concern list.
+- Marketing: standardized concern names and removed duplicate capitalization.
+- VM and Creative: Collateral, full Design and Layout branch, and corrected
+  Certificates branch. Jewelry component/weight fields are no longer routed
+  into Certificates.
+- Online: complete documented concern list; Affiliates / Organic remains in
+  Online and is not incorrectly routed into creative design fields.
+- Ocampos Stock Control: full Jobs Department, Discount Approval, resize,
+  payment, invoice, Alliance, gold-use, initial-payment, and balance fields.
+- Ocampos Billing and Collection: Sales Report and all Request Form options.
+- ADL Ocampos and ADL areas: complete approval/area fields and required proof.
+- Cash Management and Corporate: documented concern paths.
+- Production and BTF Ticket Creation: explanation-only request paths because
+  the supplied source contains no additional local fields for these sections.
+
+CONDITIONAL FORM SUPPORT
+- Fields can now appear only when a controlling answer requires them.
+- Required validation follows the visible branch on both browser and server.
+- Multi-select fields are supported for supplies/forms requests.
+- Decimal quantities, weights, and amounts are accepted.
+
+IDENTITY AND SENDER
+Requester name and sender branch/section are taken from the signed-in account,
+shown in the submission summary, and stored with the ticket. Users do not need
+to type identity information that the system already knows.
+
+DELIVERY PROTECTION
+- The completed Delivery Ticket module remains unchanged.
+- DELIVERY and OCAMPOS - DELIVERY are excluded from Request Tickets.
+- Physical delivery continues through New Delivery Ticket.
+
+DATABASE
+No additional v41 database columns are required. Existing installations still
+need the v40 additive Request fields if Safe Schema Repair has not yet been run:
+- work_tickets.request_service
+- work_tickets.request_details_json
+- idx_work_request_service
+
+DEPLOYMENT
+1. Back up the current application and database.
+2. Deploy this package.
+3. Open System Debugger and run Safe Schema Repair if it has not been run.
+4. Verify responsible-department accounts in Manage Users.
+5. Smoke-test Audit T.O., Purchasing Retail Supplies, Billing CVR,
+   VM Design and Layout, and Ocampos Stock Control Jobs Department.

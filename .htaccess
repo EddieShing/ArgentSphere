@@ -1,0 +1,49 @@
+# ArgentSphere Apache/GoDaddy production policy
+Options -Indexes -MultiViews
+DirectoryIndex login.php index.php
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Keep local XAMPP HTTP usable; require HTTPS everywhere else.
+    RewriteCond %{HTTP_HOST} !^(?:localhost|127\.0\.0\.1)(?::[0-9]+)?$ [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+    RewriteCond %{REQUEST_METHOD} ^(?:TRACE|TRACK)$ [NC]
+    RewriteRule ^ - [R=405,L]
+
+    # Block hidden files except AutoSSL/ACME validation.
+    RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [F,L]
+
+    # Local installer is available only through localhost/XAMPP.
+    RewriteCond %{HTTP_HOST} !^(?:localhost|127\.0\.0\.1)(?::[0-9]+)?$ [NC]
+    RewriteRule ^localhost_setup\.php$ - [F,L,NC]
+
+    # Private PHP support code, SQL setup assets, and uploaded files are never public URLs.
+    RewriteRule ^(?:config|includes|uploads|LOCAL_SETUP)(?:/|$) - [F,L,NC]
+</IfModule>
+
+<FilesMatch "(?i)^(?:\.env|\.user\.ini|composer\.(?:json|lock)|package(?:-lock)?\.json|phpunit\.xml|Dockerfile|docker-compose\.ya?ml)$">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "(?i)\.(?:env|ini|log|sql|sqlite3?|bak|backup|old|orig|save|swp|dist|sh|bat|cmd|ps1|git|tar|gz|7z)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+    Header always unset X-Powered-By
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; font-src 'self' data: https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://cdnjs.cloudflare.com https://*.tile.openstreetmap.org; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'"
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType application/manifest+json .webmanifest
+</IfModule>

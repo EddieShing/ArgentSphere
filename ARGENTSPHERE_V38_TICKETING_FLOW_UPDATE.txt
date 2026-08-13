@@ -1,0 +1,79 @@
+ARGENTSPHERE v38 — TICKETING FLOW, INSTANT REJECTION, AND DEBUGGER UPDATE
+Build date: 2026-08-06 (Asia/Manila)
+
+PRIMARY UPDATE
+1. Delivery tickets can now be rejected immediately by the currently responsible receiving side or an authorized MIS administrator.
+   - Pending Dispatch -> Rejected Before Dispatch (terminal; no physical return needed)
+   - Any active physical stage -> Rejected / Returning -> Return Completed
+   - A rejection reason of 5–1,000 characters is mandatory.
+   - Optional proof attachments are supported.
+   - The sender, final destination, hub/intermediary, and full MIS recipients are notified according to the route.
+   - In-app notifications are immediate. Email copies are queued when the server email channel is configured.
+
+2. Request and Service tickets now support a dedicated Rejected workflow.
+   - The responsible target department or authorized MIS administrator may reject from any active stage.
+   - The reason, rejecting user, display name, and timestamp are recorded.
+   - Requester/source users receive ticket-linkable notifications.
+   - Existing databases remain operational through compatibility mode until the safe schema upgrade is run.
+
+APPROVED WORKFLOWS
+- Standard Delivery:
+  Pending Dispatch -> In Transit -> Received / Complete
+- Three-Way Delivery:
+  Pending -> In Transit -> Receiving Team Confirmed -> For Final Delivery -> Received
+- Branch Hub Delivery:
+  Pending -> In Transit to Hub -> Ready for Hub Pickup -> Picked Up / Complete
+- Delivery Rejection:
+  Before dispatch -> Rejected
+  After dispatch -> Rejected / Returning -> Return Completed
+- Request / Service:
+  Pending Review -> Acknowledged -> In Progress -> Completed
+  In Progress <-> Waiting for Requester
+  Any active stage -> Rejected (authorized target department/MIS only)
+  Cancellation remains a separate terminal outcome.
+
+WORKFLOW AND CODE FLAWS FIXED
+- Rejection permissions existed only in partial legacy logic and were disabled in the Delivery UI.
+- Return confirmation existed in code but had no usable ticket action panel.
+- Request/Service rejection was previously represented ambiguously as cancellation.
+- Work-ticket notifications were not consistently linked back to the affected ticket.
+- Status updates could overwrite another user's recent action; rejection and core workflow updates now use row locks and/or conditional current-status updates.
+- Rejection/closure notes were not consistently required.
+- Failed proof-file transactions could leave orphaned files; newly stored proof files are removed when the database transaction rolls back.
+- Dashboard/Home/Records/Reports/SLA logic did not consistently classify Rejected, Returning, Returned, and legacy rejected work tickets.
+- Successful completion metrics incorrectly included rejected outcomes. Completed and Closed are now separated.
+- Bulk work-ticket completion/cancellation lacked optimistic concurrency checks and ticket-linkable notification types.
+- Delivery method changes could remain available after rejection/return stages.
+- The Help & User Guide lacked an approved end-to-end workflow map.
+- One work-ticket rejection bind_param signature had a runtime argument/type-count defect; corrected and statically rechecked.
+- Duplicate feedback-report code was removed.
+
+SYSTEM DEBUGGER: GD AND ZIP
+The two reported critical items were false go-live blockers, not application crashes:
+- GD is not required by ArgentSphere. Image validation uses Fileinfo/getimagesize and does not resize/render images with GD.
+- ZIP/ZipArchive is optional. If unavailable, ZIP, DOCX, XLSX, and PPTX uploads are safely disabled. PDF, image, TXT, CSV, legacy DOC/XLS/PPT, and other supported non-ZIP files remain available.
+- mysqli, mbstring, and fileinfo remain required core PHP extensions.
+- System Debugger now reports missing GD/ZIP as informational capability notices instead of critical failures.
+- Enabling PHP ZIP on hosting is still recommended when Office Open XML or ZIP attachment support is required.
+
+DATABASE UPGRADE
+Fresh installations already include the Rejected status and audit columns in LOCAL_SETUP/base_database.sql.
+For an existing database:
+1. Back up the database.
+2. Sign in using a full MIS administrator account.
+3. Open Administration -> Security & Diagnostics -> System Debugger.
+4. Click "Run Safe Schema Repair" when shown.
+The repair is additive and does not remove tickets, comments, attachments, or users.
+
+DEPLOYMENT CHECKLIST
+1. Back up the current application and database.
+2. Replace the application files with the v38 package.
+3. Clear the browser cache or reload once so the v38 service worker and assets replace v37.
+4. Run System Debugger.
+5. Run Safe Schema Repair if the rejection-schema warning appears.
+6. Smoke-test at least one account for each relevant role: sender, hub/intermediary, final receiver, target department, and full MIS administrator.
+7. Confirm in-app notification delivery and the email queue on the live server.
+8. Keep production display_errors off and private logs writable.
+
+IMPORTANT VALIDATION LIMIT
+Static syntax, file-reference, route, asset, bind-parameter, manifest, and package-integrity checks are performed before release. Live MySQL transactions, SMTP/sendmail, PHP hosting permissions, and every role-specific workflow still require a final smoke test on the actual server because those services are not available in the isolated build environment.

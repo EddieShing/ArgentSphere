@@ -1,0 +1,39 @@
+ARGENTSPHERE v42 — COMPLETE 2LOG TICKET OPTIONS
+Build date: 2026-08-10 (Asia/Manila)
+
+REQUEST TICKET UI
+- Removed the Delivery separation notice from New Request Ticket.
+- No Delivery workflow file or Delivery status rule was changed.
+
+SYSTEM CONFIGURATION -> TICKET OPTIONS
+- Added the complete 2LOG Department / Service selection list.
+- Added a separate Concern dropdown option group for every 2LOG service.
+- Added every nested 2LOG dropdown selection group.
+- Added every 2LOG multiple-selection group.
+- Groups are organized into Core Ticket Options, 2LOG Department / Service,
+  2LOG Concern Dropdowns, and 2LOG Dropdown & Multiple-Selection Choices.
+- The selected group shows whether it is a Dropdown or Multiple Selection.
+
+LIVE FORM CONNECTION
+- Active/inactive and display-order changes made in Ticket Options now control
+  the New Request Ticket form.
+- Administrators may add choices to ordinary 2LOG dropdown and multiple-
+  selection groups.
+- Default system-linked labels are protected from renaming so conditional
+  routing and required follow-up fields cannot be broken.
+- Conditional trigger groups do not allow arbitrary new choices.
+- At least one active choice is enforced for every required 2LOG option group.
+- New custom concerns inherit their service's responsible-department routing
+  and general explanation fields.
+
+UPGRADE BEHAVIOR
+- No new database columns are required.
+- Opening Ticket Options as MIS safely seeds only missing 2LOG option groups.
+- Existing Ticket Options, active states, custom selections, display orders,
+  historical tickets, users, and attachments are preserved.
+- Until the admin page is opened, the Request form uses the complete built-in
+  defaults, so deployment does not leave any dropdown empty.
+
+VALIDATION
+- PHP static parsing, Request JavaScript syntax, option wiring, release hashes,
+  ZIP integrity, and Delivery file byte comparison were completed.
